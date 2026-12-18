@@ -20,6 +20,9 @@ fun Throwable.friendlyMessage(): String = when (this) {
         415 -> "That image format isn't supported."
         502 -> "The AI model server failed. Check the Lecter server log."
         504 -> "The AI model took too long. Try fewer photos at once."
+        // Never sent by the Lecter server itself: these come from the tunnel or host in front of it.
+        503, 530 -> "The Lecter server isn't reachable right now. Check that the server and its tunnel are running."
+        524 -> "The server took too long to answer. Try fewer photos at once."
         else -> "Server error (${code()}). Try again in a moment."
     }
     else -> message ?: "Something went wrong."
